@@ -32,10 +32,11 @@
         "translucent": false
       },
       "permissions": [
-        "CAMERA",
-        "READ_MEDIA_IMAGES",
-        "USE_BIOMETRIC",
-        "USE_FINGERPRINT"
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT",
+        "android.permission.RECORD_AUDIO"
       ]
     },
     "plugins": [
@@ -52,6 +53,12 @@
       "expo-font",
       "expo-splash-screen",
       "./plugins/withTessdata"
-    ]
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "8bd7ba17-f247-42b9-b9cc-59cff5d839f1"
+      }
+    }
   }
 }

@@ -1,5 +1,6 @@
 import { NativeModules } from 'react-native';
 import * as ImageManipulator from 'expo-image-manipulator';
+import * as FileSystem from 'expo-file-system/legacy';
 
 export type OcrResult = {
   text: string;
@@ -26,7 +27,7 @@ export function isOcrNativeAvailable(): boolean {
 }
 
 async function prepareImage(uri: string, quality: string): Promise<string> {
-  const source = uri.startsWith('file://') ? uri : uri;
+  const source = await ensureLocalFile(uri);
   if (quality === 'fast') {
     const out = await ImageManipulator.manipulateAsync(
       source,
@@ -44,6 +45,19 @@ async function prepareImage(uri: string, quality: string): Promise<string> {
     return out.uri;
   }
   return source;
+}
+
+async function ensureLocalFile(uri: string): Promise<string> {
+  if (uri.startsWith('file://')) return uri;
+
+  const cacheDirectory = FileSystem.cacheDirectory;
+  if (!cacheDirectory) {
+    throw new Error('OCR image cache is unavailable.');
+  }
+
+  const destination = `${cacheDirectory}ocr-${Date.now()}.jpg`;
+  await FileSystem.copyAsync({ from: uri, to: destination });
+  return destination;
 }
 
 function normalizeUri(uri: string): string {

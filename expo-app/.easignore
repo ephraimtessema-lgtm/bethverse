@@ -1,0 +1,11 @@
+node_modules/
+.expo/
+.git/
+dist
+web-build/
+coverage/
+*.log
+android/
+ios/
+.eas-inspect/
+.eas-inspect-clean/

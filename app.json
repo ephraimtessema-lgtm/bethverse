@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "8bd7ba17-f247-42b9-b9cc-59cff5d839f1"
+      }
+    },
+    "android": {
+      "package": "com.ephreaimtessema.bethverse"
+    }
+  }
+}
